@@ -1,0 +1,4 @@
+asset,owner_id_synthetic,task02_fp_rate_pct,total_observations,config_change_count,high_severity_count,allowed_count,denied_count,review_backlog_count,primary_hardening_focus,data_classification
+LAB-01,SYNTH-OWN-01,12.5,8,4,3,1,2,5,Close 5 pending reviews & audit high-sev config/login,synthetic_practice_data
+LAB-02,SYNTH-OWN-02,50.0,10,3,4,5,1,4,Gate high-sev allowed config/login & tune 50% FP rules,synthetic_practice_data
+LAB-03,SYNTH-OWN-03,16.7,6,4,3,1,2,3,Resolve high-sev config reviews & enforce login MFA,synthetic_practice_data

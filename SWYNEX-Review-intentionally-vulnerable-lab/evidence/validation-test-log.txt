@@ -1,0 +1,37 @@
+========================================================================
+SWYNEX SECURITY ANALYST INTERNSHIP - TASK 03 VALIDATION TEST LOG
+Intern / Author : Akshat Jain
+Executed (UTC)  : 2026-12-13 08:04:38 UTC
+Scope           : Local authorized practice lab only (synthetic data)
+========================================================================
+
+--- [T01] Normal input (input/practice-data.csv, 24 records) ---
+Command   : python3 scripts/generate_defensive_findings.py --input input/practice-data.csv --baseline input/task02-log-analysis-by-asset.csv --findings-output output/defensive-findings.csv --summary-output output/configuration-observations-summary.csv
+Exit Code : 0
+Status    : PASS
+Output    :
+SUCCESS: Generated 5 defensive findings covering 24 observations across 3 local authorized lab assets (['LAB-01', 'LAB-02', 'LAB-03']).
+
+--- [T02] Missing or empty input (tests/test-empty-input.csv, 0 data rows) ---
+Command   : python3 scripts/generate_defensive_findings.py --input tests/test-empty-input.csv --baseline input/task02-log-analysis-by-asset.csv --findings-output evidence/tmp-t02-findings.csv --summary-output evidence/tmp-t02-summary.csv
+Exit Code : 1
+Status    : PASS
+Output    :
+ERROR: Input CSV contains 0 data records (empty input).
+
+--- [T03] Constraint violation (tests/test-constraint-violation.csv: external asset EXT-PROD-01 & invalid severity 'critical') ---
+Command   : python3 scripts/generate_defensive_findings.py --input tests/test-constraint-violation.csv --baseline input/task02-log-analysis-by-asset.csv --findings-output evidence/tmp-t03-findings.csv --summary-output evidence/tmp-t03-summary.csv
+Exit Code : 1
+Status    : PASS
+Output    :
+ERROR: Validation failed:
+  - Row 2: Scope violation — asset 'EXT-PROD-01' is outside the local authorized lab assets ['LAB-01', 'LAB-02', 'LAB-03'].
+  - Row 3: Constraint violation — severity 'critical' not in ['high', 'low', 'medium'].
+
+--- [T04] Missing field without silent fill (tests/test-missing-field.csv: blank event_type) ---
+Command   : python3 scripts/generate_defensive_findings.py --input tests/test-missing-field.csv --baseline input/task02-log-analysis-by-asset.csv --findings-output evidence/tmp-t04-findings.csv --summary-output evidence/tmp-t04-summary.csv
+Exit Code : 1
+Status    : PASS
+Output    :
+ERROR: Validation failed:
+  - Row 2: Missing/empty value in required field 'event_type' (missing values are never silently replaced).
